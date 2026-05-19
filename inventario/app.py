@@ -9,7 +9,6 @@ def home():
 
 @app.route("/health")
 def health():
-    print("[INVENTARIO] Health check recibido", flush=True)
     return jsonify({
         "status": "ok",
         "servicio": "inventario"
@@ -17,19 +16,24 @@ def health():
 
 @app.route("/inventario")
 def consultar_inventario():
-    inicio = time.time()
-    print("[INVENTARIO] Consultando inventario", flush=True)
+    try:
+        inicio = time.time()
+        print("[INVENTARIO] Consultando inventario", flush=True)
 
-    inventario = [
-        {"id": 1, "producto": "Zapatos", "cantidad": 12},
-        {"id": 2, "producto": "Camisa", "cantidad": 25},
-        {"id": 3, "producto": "Bolso", "cantidad": 8}
-    ]
+        inventario = [
+            {"id": 1, "producto": "Zapatos", "cantidad": 12},
+            {"id": 2, "producto": "Camisa", "cantidad": 25},
+            {"id": 3, "producto": "Bolso", "cantidad": 8}
+        ]
 
-    fin = time.time()
-    print(f"[INVENTARIO] Respuesta generada en {round(fin - inicio, 3)} s", flush=True)
+        fin = time.time()
+        print(f"[INVENTARIO] Respondio en {round(fin - inicio, 3)} s", flush=True)
 
-    return jsonify({"inventario": inventario}), 200
+        return jsonify({"inventario": inventario}), 200
+    
+    except:
+        print(f"[ERROR] Error al consultar inventario", flush=True), 503
+
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)

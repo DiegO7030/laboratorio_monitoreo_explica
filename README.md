@@ -19,43 +19,6 @@ gateway -> pagos:5000
 
 ---
 
-## Ejecución del proyecto
-
-```bash
-docker compose up --build
-```
-
-Para detener todo:
-
-```bash
-docker compose down
-```
-
----
-
-## Endpoints principales
-
-### Gateway
-
-```txt
-http://localhost:5000/
-http://localhost:5000/pedidos
-http://localhost:5000/inventario
-http://localhost:5000/pagos
-http://localhost:5000/monitoreo
-http://localhost:5000/metricas
-```
-
-### Servicios directos
-
-```txt
-http://localhost:5001/health     -> pedidos
-http://localhost:5002/health     -> inventario
-http://localhost:5003/health     -> pagos
-```
-
----
-
 # FASE 1 — Logs
 
 En esta fase se agregaron logs descriptivos en los servicios y en el gateway.

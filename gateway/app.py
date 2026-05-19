@@ -56,7 +56,7 @@ def llamar_servicio(nombre_servicio, endpoint):
 
     except Exception as e:
         metricas[nombre_servicio]["errores"] += 1
-        print(f"[ERROR] Servicio {nombre_servicio} no disponible: {str(e)}", flush=True)
+        print(f"[ERROR] Servicio {nombre_servicio} no disponible:", flush=True)
 
         return jsonify({
             "error": f"Servicio {nombre_servicio} no disponible"
@@ -106,7 +106,7 @@ def verificar_health(nombre_servicio):
         }
 
     except Exception as e:
-        print(f"[HEALTH] {nombre_servicio} caído: {str(e)}", flush=True)
+        print(f"[HEALTH] {nombre_servicio} no disponible ", flush=True)
         return {
             "status": "down",
             "disponible": False,
